@@ -268,7 +268,20 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.8rem;
-      max-width: 720px;
+      max-width: 760px;
+      margin-bottom: 1.5rem;
+    }
+
+    .sim-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
     }
 
     .fake-browser {
@@ -329,6 +342,30 @@
       color: var(--text-muted);
       font-size: 0.92rem;
       margin-bottom: 1rem;
+    }
+
+    .chat-box {
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-top: 0.85rem;
+    }
+
+    .chat-msg {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.93rem;
+    }
+
+    .chat-sender {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
     }
 
     .form-group {
@@ -642,10 +679,12 @@
     <section id="simulacao">
       <h2>Simulação ao Vivo: Como um Golpe Acontece</h2>
       <p class="section-desc">
-        Demonstração educativa segura: veja o que acontece quando alguém cai numa página falsa prometendo vantagem fácil. <strong>Não use senhas reais!</strong>
+        Demonstração educativa segura para mostrar na apresentação: veja 3 jeitos comuns de cair num golpe na internet. <strong>Não use senhas ou dados reais!</strong>
       </p>
 
+      <!-- Cenário 1: Página falsa de resgate -->
       <div class="sim-wrapper">
+        <span class="sim-tag">PRÁTICA 1 • PÁGINA FALSA (PHISHING)</span>
         <p style="font-size: 0.92rem; color: var(--text-muted);">
           Imagine que você recebeu este link no chat de um jogo ou grupo:
         </p>
@@ -668,14 +707,75 @@
               <input type="password" id="simPass" value="senha123" />
             </div>
 
-            <button type="button" class="btn btn-primary" onclick="rodarSimulacao()">Entrar e Resgatar Prêmio</button>
+            <button type="button" class="btn btn-primary" onclick="rodarSimulacao('simAlert1')">Entrar e Resgatar Prêmio</button>
 
-            <div class="sim-alert" id="simAlert" role="alert">
+            <div class="sim-alert" id="simAlert1" role="alert">
               <h4>⚠️ ALERTA DE SIMULAÇÃO: Em um golpe real, sua conta teria sido roubada agora!</h4>
               <ul>
                 <li><strong>Endereço suspeito:</strong> repare na barra lá em cima (<code>premio-gratis-login-seguro123.xyz</code>) — não é o endereço oficial do jogo ou da rede social.</li>
                 <li><strong>Pressa artificial:</strong> dizer "válido por 5 minutos" serve para fazer você agir sem pensar.</li>
                 <li><strong>Pedido de senha fora do app oficial:</strong> plataformas sérias nunca pedem sua senha em links externos para dar prêmios.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cenário 2: Golpe do código de verificação -->
+      <div class="sim-wrapper">
+        <span class="sim-tag">PRÁTICA 2 • ROUBO DE CONTA PELO CÓDIGO</span>
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          Você recebe uma mensagem urgente dizendo que um amigo precisa do código que acabou de chegar no seu SMS ou WhatsApp:
+        </p>
+
+        <div class="chat-box">
+          <div class="chat-msg">
+            <div class="chat-sender">Amigo do Grupo (mensagem urgente)</div>
+            "Cara, perdi meu celular e o app pediu um código de 6 dígitos que mandaram pro seu número. Manda aqui rápido pra eu entrar!"
+          </div>
+
+          <div class="form-group">
+            <label for="simCode">Código recebido por SMS (fictício):</label>
+            <input type="text" id="simCode" value="482910" />
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="rodarSimulacao('simAlert2')">Enviar Código para o Amigo</button>
+
+          <div class="sim-alert" id="simAlert2" role="alert">
+            <h4>⚠️ ALERTA DE SIMULAÇÃO: Ao repassar o código, o golpista assume a sua conta!</h4>
+            <ul>
+              <li><strong>Código de segurança é pessoal:</strong> quando alguém pede o código que chegou no seu aparelho, muitas vezes está tentando cadastrar ou recuperar a <em>sua</em> conta no celular dele.</li>
+              <li><strong>Urgência para enganar:</strong> a pressa serve para você não confirmar por ligação ou pessoalmente com o amigo.</li>
+              <li><strong>Atitude certa:</strong> nunca repasse códigos de verificação e confirme diretamente com a pessoa por outro canal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cenário 3: Download de "Mod" ou arquivo suspeito -->
+      <div class="sim-wrapper">
+        <span class="sim-tag">PRÁTICA 3 • ARQUIVO FALSO / "MOD" GRÁTIS</span>
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          Em um fórum ou grupo, alguém manda o link de um instalador fora da loja oficial prometendo recurso pago de graça:
+        </p>
+
+        <div class="fake-browser">
+          <div class="browser-bar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="fake-url">http://baixar-mod-vip-desbloqueado.click/instalador.apk</div>
+          </div>
+          <div class="fake-content">
+            <h4>⚡ Download Direto: Pacote VIP Liberado (Sem Anúncios)</h4>
+            <p>Arquivo: <code>pacote_vip_gratuito_v2.apk</code> • Tamanho: 18,4 MB • Fonte externa</p>
+
+            <button type="button" class="btn btn-primary" onclick="rodarSimulacao('simAlert3')">Baixar e Instalar Arquivo</button>
+
+            <div class="sim-alert" id="simAlert3" role="alert">
+              <h4>⚠️ ALERTA DE SIMULAÇÃO: Arquivos de fora podem esconder vírus ou ladrões de sessão!</h4>
+              <ul>
+                <li><strong>Promessa boa demais:</strong> "versão VIP grátis" fora da loja oficial é um dos meios mais comuns de distribuir malwares.</li>
+                <li><strong>Risco para o aparelho e contas:</strong> o arquivo pode rodar programas escondidos, travar o aparelho ou roubar contas salvas.</li>
+                <li><strong>Atitude certa:</strong> baixe apenas de lojas oficiais e sites oficiais, mantendo o sistema atualizado.</li>
               </ul>
             </div>
           </div>
@@ -820,11 +920,12 @@
 
   <script>
     /**
-     * Exibe o alerta educativo da simulação de golpe e rola suavemente até ele.
+     * Exibe o alerta educativo da simulação escolhida e rola suavemente até ele.
+     * @param {string} alertId - ID do elemento de alerta da simulação.
      */
-    function rodarSimulacao() {
+    function rodarSimulacao(alertId) {
       try {
-        const alerta = document.getElementById("simAlert");
+        const alerta = document.getElementById(alertId);
         if (!alerta) return;
         alerta.style.display = "block";
         alerta.scrollIntoView({ behavior: "smooth", block: "nearest" });
